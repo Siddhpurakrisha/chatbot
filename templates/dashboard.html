@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMate - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <h2>CampusMate</h2>
+            </div>
+            <div class="nav-right">
+                <span class="username">{{ username }}</span>
+                <button id="themeToggle" class="theme-toggle" title="Toggle Theme">🌙</button>
+                <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="quote-card">
+                <h3>💡 Quote of the Day</h3>
+                <p class="quote-text">{{ quote }}</p>
+            </div>
+
+            <div class="stats-card">
+                <h3>📊 Quick Stats</h3>
+                <div class="stat-item">
+                    <span class="stat-label">Attendance</span>
+                    <span class="stat-value">85%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Average Marks</span>
+                    <span class="stat-value">85.75</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Upcoming Events</span>
+                    <span class="stat-value">3</span>
+                </div>
+            </div>
+
+            <div class="campus-pulse">
+                <h3>📢 Campus Pulse</h3>
+                <div id="announcements" class="announcements-list">
+                    <div class="announcement-item">
+                        <span class="announcement-badge high">High</span>
+                        <p>Tech Fest registration open!</p>
+                    </div>
+                    <div class="announcement-item">
+                        <span class="announcement-badge medium">Medium</span>
+                        <p>Library hours extended</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Chat Area -->
+        <main class="chat-area">
+            <div class="chat-header">
+                <h2>Chat with CampusMate</h2>
+                <div class="chat-actions">
+                    <button id="voiceBtn" class="icon-btn" title="Voice Input">🎤</button>
+                    <button id="minimizeBtn" class="icon-btn" title="Minimize">➖</button>
+                </div>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p>Hello {{ username }}! 👋 I'm CampusMate, your AI college assistant. How can I help you today?
+                        </p>
+                        <div class="message-reactions">
+                            <button class="reaction-btn" data-emoji="👍">👍</button>
+                            <button class="reaction-btn" data-emoji="❤️">❤️</button>
+                            <button class="reaction-btn" data-emoji="😂">😂</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="typingIndicator" class="typing-indicator" style="display: none;">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span>CampusMate is thinking...</span>
+            </div>
+
+            <div id="suggestions" class="suggestions-container"></div>
+
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ask me anything..." autocomplete="off">
+                <button id="sendBtn" class="btn-send">
+                    <span>Send</span>
+                    <span class="send-icon">📤</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Chat Icon (when minimized) -->
+    <div id="floatingChat" class="floating-chat" style="display: none;">
+        <div class="floating-icon">💬</div>
+        <span class="notification-badge">1</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/typing-sound.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+
+</html>
